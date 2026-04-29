@@ -251,8 +251,10 @@ button:hover {
   margin: 20px 0;
 }
 
+.card,
 .card-inner {
-  transition: transform 0.6s, box-shadow 0.3s;
+  width: 100%;
+  height: 100%;
 }
 
 .card-inner.active {
@@ -260,7 +262,8 @@ button:hover {
 }
 
 .card-container {
-  margin-bottom: 30px; /* 👈 separa la carta de los botones */
+  width: clamp(100px, 25vw, 140px);
+  height: clamp(150px, 35vw, 200px);
 }
 
 .card-container {
@@ -274,19 +277,20 @@ button:hover {
 }
 
 .app {
-  width: 350px;
-  max-width: 90%;
-  padding: 25px;
+  width: 100%;
+  max-width: 380px;
+  padding: 20px;
 
   background: rgba(20, 25, 45, 0.75);
   backdrop-filter: blur(15px);
 
   border-radius: 20px;
-  box-shadow: 
-    0 20px 50px rgba(0,0,0,0.6),
-    inset 0 0 10px rgba(255,255,255,0.05);
-
+  box-shadow: 0 20px 50px rgba(0,0,0,0.6);
   border: 1px solid rgba(255,255,255,0.1);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .stats {
@@ -335,4 +339,61 @@ button:hover {
   transform: scale(1.03);
   background: rgba(255,255,255,0.08);
   transition: 0.2s;
+}
+
+.buttons {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+}
+
+.buttons button {
+  flex: 1;
+  padding: 12px;
+  font-size: clamp(14px, 2.5vw, 16px);
+}
+
+.stats {
+  width: 100%;
+}
+
+.stat {
+  font-size: clamp(13px, 2.5vw, 16px);
+}
+
+@media (max-width: 480px) {
+
+  .app {
+    padding: 15px;
+    border-radius: 15px;
+  }
+
+  h1 {
+    font-size: 20px;
+  }
+
+  .mesa {
+    gap: 20px;
+  }
+
+  .buttons {
+    flex-direction: column; /* 👈 botones uno debajo del otro */
+  }
+
+  .stat {
+    padding: 6px;
+  }
+
+}
+
+@media (min-width: 768px) {
+
+  .app {
+    max-width: 420px;
+  }
+
+  .mesa {
+    gap: 50px;
+  }
+
 }
